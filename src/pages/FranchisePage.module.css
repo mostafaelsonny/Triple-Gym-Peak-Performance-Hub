@@ -1,0 +1,310 @@
+.hero {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.5) 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 130px);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--white);
+  margin: 12px 0;
+}
+
+.heroTitle span { color: var(--gold); }
+
+.heroSub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  max-width: 400px;
+  margin-top: 16px;
+}
+
+/* Intro */
+.intro {
+  background: var(--charcoal);
+}
+
+.introInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.introInner.visible { opacity: 1; transform: translateY(0); }
+
+.introText {
+  font-size: 16px;
+  color: var(--gray-light);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.introStats {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.introStat {
+  background: var(--charcoal-3);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.introStatNum {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 52px;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.introStatLabel {
+  font-size: 14px;
+  color: var(--gray-light);
+  line-height: 1.4;
+}
+
+/* Investment */
+.investment {
+  background: var(--black);
+}
+
+.investHeader { margin-bottom: 48px; }
+
+.investGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--gray-dark);
+  border: 1px solid var(--gray-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.investItem {
+  background: var(--charcoal-2);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.investLabel {
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-light);
+}
+
+.investValue {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.investNote {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 16px;
+}
+
+/* Benefits */
+.benefits {
+  background: var(--charcoal);
+}
+
+.benefitsHeader { margin-bottom: 56px; }
+
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.benefitCard {
+  background: var(--charcoal-3);
+  border: 1px solid var(--gray-dark);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  transition: var(--transition);
+}
+
+.benefitCard:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-4px);
+}
+
+.benefitIcon { font-size: 32px; margin-bottom: 16px; }
+
+.benefitTitle {
+  font-family: var(--font-condensed);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.benefitDesc {
+  font-size: 14px;
+  color: var(--gray-light);
+  line-height: 1.7;
+}
+
+/* Form */
+.formSection {
+  background: var(--black);
+}
+
+.formLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.formIntro {
+  font-size: 16px;
+  color: var(--gray-light);
+  line-height: 1.7;
+  margin: 20px 0 36px;
+}
+
+.process {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.processStep {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.processNum {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--gold);
+  opacity: 0.4;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.processLabel {
+  font-family: var(--font-condensed);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.formCard {
+  background: var(--charcoal-2);
+  border: 1px solid var(--gray-dark);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.submitBtn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.successMsg {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.successIcon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--black);
+  margin: 0 auto 20px;
+}
+
+.successMsg h3 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.successMsg p {
+  font-size: 16px;
+  color: var(--gray-light);
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+  .investGrid { grid-template-columns: repeat(2, 1fr); }
+  .benefitsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .introInner { grid-template-columns: 1fr; gap: 48px; }
+  .formLayout { grid-template-columns: 1fr; gap: 48px; }
+  .formCard { padding: 32px; }
+}
+
+@media (max-width: 600px) {
+  .investGrid { grid-template-columns: 1fr; }
+  .benefitsGrid { grid-template-columns: 1fr; }
+  .formRow { grid-template-columns: 1fr; }
+}

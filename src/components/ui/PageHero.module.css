@@ -1,0 +1,63 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 8s ease;
+}
+
+.hero:hover .bg {
+  transform: scale(1.03);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(8, 8, 8, 0.93) 0%,
+    rgba(8, 8, 8, 0.65) 55%,
+    rgba(8, 8, 8, 0.3) 100%
+  );
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 130px);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--white);
+  margin: 14px 0 0;
+  letter-spacing: 1px;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.subtitle {
+  font-size: clamp(15px, 1.5vw, 18px);
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: 360px !important;
+  }
+}

@@ -1,0 +1,172 @@
+.about {
+  background: var(--charcoal);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Image block */
+.imageBlock {
+  position: relative;
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.imageBlock.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.imgMain {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.imgMain img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.imgMain:hover img {
+  transform: scale(1.04);
+}
+
+.imgMain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(201,168,76,0.3);
+  border-radius: var(--radius-md);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.imgSecondary {
+  position: absolute;
+  bottom: -32px;
+  right: -32px;
+  width: 45%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 4px solid var(--charcoal);
+  z-index: 2;
+  box-shadow: -8px 8px 40px rgba(0,0,0,0.6);
+}
+
+.imgSecondary img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  top: 32px;
+  left: -24px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--black);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  z-index: 3;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+}
+
+.badgeNum {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.badgeText {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+
+/* Text block */
+.textBlock {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+
+.textBlock.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.bodyText {
+  font-size: 16px;
+  color: var(--gray-light);
+  line-height: 1.8;
+  margin: 20px 0 32px;
+}
+
+.pillars {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pillarIcon {
+  font-size: 20px;
+}
+
+.pillarLabel {
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+
+  .imageBlock {
+    max-width: 540px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .imgMain img {
+    height: 380px;
+  }
+
+  .badge {
+    left: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imgSecondary { display: none; }
+  .badge { left: 16px; top: 16px; }
+}

@@ -1,0 +1,9 @@
+{
+  "short_name": "Triple Gym",
+  "name": "Triple Gym | Premium Fitness",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#C9A84C",
+  "background_color": "#080808"
+}

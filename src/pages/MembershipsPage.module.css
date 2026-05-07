@@ -1,0 +1,303 @@
+.hero {
+  position: relative;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.6) 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 120px);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--white);
+}
+
+.heroTitle span { color: var(--gold); }
+
+/* Plans section */
+.plansSection {
+  background: var(--black);
+}
+
+.planHeader {
+  margin-bottom: 64px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.planHeader.headerVisible { opacity: 1; transform: translateY(0); }
+
+.plansGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Plan card */
+.planCard {
+  background: var(--charcoal-2);
+  border: 1px solid var(--gray-dark);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s;
+}
+
+.planCard.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.planCard:hover {
+  border-color: rgba(201,168,76,0.3);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.planPopular {
+  border-color: var(--gold) !important;
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), var(--charcoal-2));
+}
+
+.popularBadge {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--black);
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 0 0 8px 8px;
+}
+
+.planHeader {
+  margin-bottom: 32px;
+}
+
+.planName {
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.planTagline {
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.planPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.planCurrency {
+  font-family: var(--font-condensed);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-light);
+}
+
+.planPrice {
+  font-family: var(--font-display);
+  font-size: 56px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.planPeriod {
+  font-size: 15px;
+  color: var(--gray-light);
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 36px;
+  border-top: 1px solid var(--gray-dark);
+  padding-top: 28px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--white);
+  line-height: 1.4;
+}
+
+.featureExcluded {
+  color: var(--gray) !important;
+  text-decoration: line-through;
+  text-decoration-color: var(--gray-dark);
+}
+
+.featureCheck {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(201,168,76,0.15);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+}
+
+.featureExcluded .featureCheck {
+  background: rgba(255,255,255,0.04);
+  color: var(--gray);
+  border-color: var(--gray-dark);
+}
+
+.planCta {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Note section */
+.noteSection {
+  background: var(--charcoal);
+  padding: 40px 0;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-md);
+  padding: 32px 40px;
+  flex-wrap: wrap;
+}
+
+.noteIcon { font-size: 32px; flex-shrink: 0; }
+
+.noteTitle {
+  font-family: var(--font-condensed);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.noteText {
+  font-size: 14px;
+  color: var(--gray-light);
+  max-width: 520px;
+}
+
+/* FAQ */
+.faqSection {
+  background: var(--black);
+}
+
+.faqInner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.faqInner.faqVisible { opacity: 1; transform: translateY(0); }
+
+.faqLeft {}
+.faqRight {}
+
+.faqItem {
+  border-bottom: 1px solid var(--gray-dark);
+}
+
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  font-family: var(--font-condensed);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  text-align: left;
+  gap: 16px;
+  transition: color 0.2s;
+}
+
+.faqQuestion:hover, .faqOpen .faqQuestion { color: var(--gold); }
+
+.faqIcon {
+  font-size: 22px;
+  flex-shrink: 0;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.faqAnswer {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.faqAnswer p {
+  padding: 0 0 20px;
+  font-size: 15px;
+  color: var(--gray-light);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .plansGrid { grid-template-columns: 1fr; max-width: 480px; }
+  .faqInner { grid-template-columns: 1fr; gap: 48px; }
+  .note { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .plansGrid { grid-template-columns: 1fr; max-width: 100%; }
+}
